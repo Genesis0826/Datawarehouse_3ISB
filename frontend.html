@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Insurance Claim System</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f5f5f5; color: #333; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; background-color: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
+        .section { margin-bottom: 40px; padding: 20px; border: 2px solid #bdc3c7; border-radius: 8px; background-color: #ecf0f1; }
+        .section-title { font-size: 1.5em; margin-bottom: 15px; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .file-upload-section { display: flex; flex-direction: column; gap: 15px; }
+        .file-input-group { display: flex; align-items: center; gap: 10px; }
+        .file-input-group label { font-weight: bold; min-width: 200px; }
+        .file-input { flex-grow: 1; padding: 8px; border: 2px solid #bdc3c7; border-radius: 4px; font-size: 14px; }
+        .button-group { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        button { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+        .choose-btn { background-color: #3498db; color: white; }
+        .choose-btn:hover { background-color: #2980b9; }
+        .upload-btn { background-color: #2ecc71; color: white; }
+        .upload-btn:hover { background-color: #27ae60; }
+        .process-btn { background-color: #f39c12; color: white; }
+        .process-btn:hover { background-color: #e67e22; }
+        .status-message { margin-top: 15px; padding: 10px; border-radius: 4px; font-weight: bold; display: none; }
+        .success { background-color: #d5f5e3; color: #27ae60; border: 1px solid #27ae60; }
+        .info { background-color: #ebf5fb; color: #2980b9; border: 1px solid #2980b9; }
+        .eligible { color: #27ae60; background-color: #d5f5e3; border: 2px solid #27ae60; }
+        .not-eligible { color: #e74c3c; background-color: #fadbd8; border: 2px solid #e74c3c; }
+        .note { font-size: 0.9em; color: #7f8c8d; margin-top: 10px; font-style: italic; }
+        .api-note { margin-top: 10px; padding: 10px; background-color: #fdf2d1; border-left: 4px solid #f39c12; border-radius: 4px; font-size: 0.9em; }
+        .etl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+        .etl-card { background: #fff; border: 1px solid #d5d8dc; border-radius: 8px; padding: 12px; }
+        .etl-card h3 { margin: 0 0 6px; font-size: 1.05em; color: #2c3e50; }
+        .stage-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 20px; font-size: 0.9em; border: 1px solid #d5d8dc; background: #f8f9f9; }
+        .stage-status.ready { border-color: #f39c12; color: #c27b0e; background: #fef6e4; }
+        .stage-status.pending { border-color: #2980b9; color: #1f618d; background: #ebf5fb; }
+        .stage-status.done { border-color: #27ae60; color: #1e8449; background: #d5f5e3; }
+        .profile-summary { margin-top: 12px; padding: 12px; border: 1px dashed #3498db; border-radius: 8px; background: #eaf4fb; }
+        .summary-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 0.95em; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .chip { padding: 4px 10px; border-radius: 16px; font-size: 0.85em; border: 1px solid #bdc3c7; background: #fff; }
+        .chip.match { border-color: #27ae60; color: #1e8449; background: #eafaf1; }
+        .chip.missing { border-color: #e74c3c; color: #c0392b; background: #fadbd8; }
+        .chip.extra { border-color: #f39c12; color: #d68910; background: #fef6e4; }
+
+        .backend-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid #d5d8dc;
+            background: #f8f9f9;
+            font-size: 0.9em;
+            margin-top: 8px;
+        }
+        .backend-status.up { border-color: #27ae60; color: #1e8449; background: #d5f5e3; }
+        .backend-status.down { border-color: #e74c3c; color: #c0392b; background: #fadbd8; }
+        .backend-status.warn { border-color: #f39c12; color: #d68910; background: #fef6e4; }
+        .backend-status.checking { border-color: #2980b9; color: #1f618d; background: #ebf5fb; }
+
+        .etl-console {
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid #d5d8dc;
+            border-radius: 8px;
+            background: #111;
+            color: #e6e6e6;
+            font-family: Consolas, 'Courier New', monospace;
+            max-height: 220px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 0.9em;
+        }
+        .etl-console .log-info { color: #66b3ff; }
+        .etl-console .log-success { color: #7bd88f; }
+        .etl-console .log-error { color: #ff7b72; }
+        .etl-console .log-warn { color: #f2c94c; }
+        .search-section { display: flex; flex-direction: column; gap: 12px; }
+        .search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .search-input-group { display: flex; flex-direction: column; gap: 6px; }
+        .search-input-group label { font-weight: 600; color: #2c3e50; }
+        .search-input { padding: 10px 12px; border: 2px solid #bdc3c7; border-radius: 6px; font-size: 14px; background: #fff; }
+        .check-btn { background-color: #8e44ad; color: white; }
+        .check-btn:hover { background-color: #7d3c98; }
+        .result-box { margin-top: 8px; padding: 14px; border-radius: 8px; border: 2px dashed #bdc3c7; background: #f9fbfd; color: #2c3e50; }
+        .result-box.eligible { border-style: solid; }
+        .result-box.not-eligible { border-style: solid; }
+        .result-title { font-size: 1.1em; margin-bottom: 8px; font-weight: 700; }
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 12px; }
+        .kafka-meta { margin-top: 6px; font-size: 0.9em; color: #5d6d7e; }
+        .search-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid #d5d8dc; background: #f8f9f9; font-size: 0.9em; }
+        .pill.kafka { border-color: #8e44ad; color: #6c3483; background: #f4e9fb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flight Insurance Claim System</h1>
+
+        <div class="section">
+            <div class="section-title">ETL: Extract -> Transform -> Load</div>
+            <div class="file-upload-section">
+                <div class="file-input-group">
+                    <label for="fileInput">Local File (.csv recommended):</label>
+                    <input type="file" id="fileInput" class="file-input" accept=".csv,.xlsx,.xls">
+                </div>
+                <div class="button-group">
+                    <button class="choose-btn" id="chooseBtn">Choose File</button>
+                    <button class="upload-btn" id="uploadBtn">Extract & Stage</button>
+                    <button class="process-btn" id="processBtn">Transform with .py</button>
+                    <button class="process-btn" id="loadBtn">Load to Supabase</button>
+                </div>
+
+                <div class="etl-grid">
+                    <div class="etl-card"><h3>Extract</h3><div id="extractStatus" class="stage-status">Waiting for file...</div></div>
+                    <div class="etl-card"><h3>Transform</h3><div id="transformStatus" class="stage-status">Waiting for detection...</div></div>
+                    <div class="etl-card"><h3>Load</h3><div id="loadStatus" class="stage-status">Pending transform...</div></div>
+                </div>
+
+                <div class="profile-summary" id="profileSummary">
+                    <div class="summary-row"><span>Detected cleanser (.py):</span><strong id="profileScript">No file detected</strong></div>
+                    <div class="summary-row"><span>Target load table/file:</span><strong id="profileLoadTarget">--</strong></div>
+                    <div class="summary-row"><span>Match confidence:</span><strong id="profileConfidence">--</strong></div>
+                    <div class="summary-row"><span>Columns (match / missing / extra):</span><div class="chip-row" id="profileColumns"></div></div>
+                </div>
+
+                <div class="backend-status checking" id="backendStatus">Backend: checking /api/run-cleanser...</div>
+
+                <div class="etl-console" id="etlConsole">Console will show Python/log output here.</div>
+
+                <div id="statusMessage" class="status-message"></div>
+                <div class="api-note">
+                    <strong>Workflow:</strong> Upload (Extract) -> auto-detect columns -> run mapped Python cleanser (Transform) -> push clean rows to Supabase/Kafka (Load).
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Kafka Insurance Validator</div>
+            <div class="search-section">
+                <div class="search-header">
+                    <div>
+                        <div class="pill kafka">Confluent Cloud • insurance_claim topic</div>
+                        <div class="note">Eligibility check by flight number only (Kafka delays/cancellations).</div>
+                    </div>
+                    <div id="kafkaStatus" class="backend-status checking">Kafka: waiting to search</div>
+                </div>
+                <div class="search-grid">
+                    <div class="search-input-group"><label for="nameInput">Passenger name</label><input type="text" id="nameInput" class="search-input" placeholder="e.g., Jane Doe"></div>
+                    <div class="search-input-group"><label for="flightInput">Flight number</label><input type="text" id="flightInput" class="search-input" placeholder="e.g., BA209"></div>
+                    <div class="search-input-group"><label for="passengerIdInput">Passenger ID</label><input type="text" id="passengerIdInput" class="search-input" placeholder="Optional ID or loyalty #"></div>
+                </div>
+                <div class="button-group"><button class="check-btn" id="checkBtn">Check Kafka (Flight only)</button></div>
+                <div id="resultBox" class="result-box">Enter flight number to check eligibility via Kafka</div>
+                <div id="kafkaMeta" class="kafka-meta"></div>
+                <div class="note"><strong>Eligibility rule:</strong> Cancelled OR delayed 120+ minutes → eligible. On time or &lt;120 minutes delay → not eligible.</div>
+                <div class="api-note"><strong>API Note:</strong> This search connects directly to Confluent Kafka using the provided .env credentials.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+
+        // Inline fallback creds (trimmed from .env files) in case .env fetch fails (e.g., file:// or CORS)
+        
+
+        // Supabase REST table targets (match live schema)
+        const loadTableMap = { Airline: 'dim_airline', Airport: 'dim_airports', Flight: 'dim_flights', Passenger: 'dim_passenger', Date: 'dim_date', Fact: 'fact_sales' };
+
+        // Backend endpoints (FastAPI server.py)
+        const API_ENDPOINTS = {
+            transform: 'http://localhost:8000/api/run-cleanser',
+            load: 'http://localhost:8000/api/load-to-supabase',
+            kafkaSearch: 'http://localhost:8000/api/kafka/search',
+            validateClaim: 'http://localhost:8000/api/validate-claim',
+            validateFlight: 'http://localhost:8000/api/validate-flight'
+        };
+
+        
+
+        const columnProfiles = [
+            { name: 'Airline', required: ['airlinekey','airlinename','alliance'], script: 'Airline/airline_clean_backup.py', loadTarget: 'dim_airline', notes: 'Normalizes carrier keys and alliance labels.', envPath: 'Airline/.env' },
+            { name: 'Airport', required: ['airportkey','airportname','city','country'], script: 'Airport/airports_clean_sandbox.py', loadTarget: 'dim_airports', notes: 'Cleans airport names and country codes.', envPath: 'Airport/.env' },
+            { name: 'Flight', required: ['flightkey','originairportkey','destinationairportkey','aircrafttype'], script: 'Flight/flight_clean_backup.py', loadTarget: 'dim_flights', notes: 'Validates route keys and aircraft types.', envPath: 'Flight/.env' },
+            { name: 'Passenger', required: ['passengerkey','fullname','email','loyaltystatus'], script: 'Passenger/passenger_clean_backup.py', loadTarget: 'dim_passenger', notes: 'Trims names, lowercases emails, maps loyalty tiers.', envPath: 'Passenger/.env' },
+            { name: 'Date', required: ['date_key','full_date','day_of_month','day_name','day_of_week','month','month_name','quarter','year'], script: 'Date/date_clean_backup.py', loadTarget: 'dim_date', notes: 'Verifies date keys and derives calendar fields.', envPath: 'Date/.env' },
+            { name: 'Fact', required: ['transactionid','passengerid','flightid','transactiondate','ticketprice'], script: 'Fact Table/fact_clean_backup.py', loadTarget: 'fact_sales', notes: 'Cleans travel-agency sales and enforces transaction consistency.', envPath: 'Fact Table/.env' },
+            { name: 'Fact', required: ['transactionid','passengerkey','flightkey','datekey','ticketprice'], script: 'Fact Table/fact_clean_backup.py', loadTarget: 'fact_sales', notes: 'Cleans corporate sales and enforces transaction consistency.', envPath: 'Fact Table/.env' }
+        ];
+
+        let detectedProfile = null;
+        let detectedHeaders = [];
+
+        document.getElementById('chooseBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            showMessage(`Selected: ${file?.name || 'No file selected'}`, 'info');
+            setStageStatus('extract', 'File selected. Click "Extract & Stage" to ingest.', 'ready');
+            setStageStatus('transform', 'Waiting for detection...', '');
+            setStageStatus('load', 'Pending transform...', '');
+            detectedProfile = null; detectedHeaders = [];
+            clearConsole();
+            if (file && file.name.toLowerCase().endsWith('.csv')) analyzeCsv(file);
+            else if (file) showMessage('Detection works best with .csv. Please convert or ensure first row is headers.', 'error');
+        });
+
+        document.getElementById('uploadBtn').addEventListener('click', () => {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files[0]) return showMessage('Please choose a file first!', 'error');
+            showMessage('Extracting and staging file...', 'info');
+            setStageStatus('extract', 'Extracting...', 'pending');
+            setTimeout(() => { setStageStatus('extract', 'Extract complete. Staged for transform.', 'done'); showMessage('File staged. Auto-detecting best cleanser...', 'success'); analyzeCsv(fileInput.files[0]); }, 900);
+        });
+
+        document.getElementById('processBtn').addEventListener('click', () => {
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) return showMessage('Please upload a file first!', 'error');
+            if (!detectedProfile) return showMessage('No cleanser detected yet. Make sure the CSV has headers.', 'error');
+            runTransform(file, detectedProfile);
+        });
+
+        document.getElementById('loadBtn').addEventListener('click', async () => {
+            if (!detectedProfile) return showMessage('No cleanser detected yet. Please run transform first.', 'error');
+            const loadEl = document.getElementById('loadStatus');
+            const isReady = loadEl.className.includes('ready') || loadEl.className.includes('done');
+            if (!isReady) return showMessage('Load is not ready. Finish transform first.', 'error');
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) return showMessage('Missing file. Please re-upload.', 'error');
+
+            showMessage(`Loading cleaned rows into ${detectedProfile.loadTarget}...`, 'info');
+            setStageStatus('load', `Loading into ${detectedProfile.loadTarget}`, 'pending');
+            logConsole(`LOAD start -> table ${loadTableMap[detectedProfile.name] || detectedProfile.loadTarget}`, 'info');
+
+                parseCsvToObjects(file, async (rows) => {
+                    const tableName = loadTableMap[detectedProfile.name] || detectedProfile.loadTarget.replace('.csv', '');
+                    try {
+                        const resp = await fetch(API_ENDPOINTS.load, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ table: tableName, rows, profile: detectedProfile.name })
+                        });
+                        if (!resp.ok) {
+                            const text = await resp.text();
+                            throw new Error(`Load API ${resp.status}: ${text}`);
+                        }
+                        const data = await resp.json();
+                        const inserted = data.inserted ?? rows.length;
+                        setStageStatus('load', `Load complete to ${tableName}`, 'done');
+                        logConsole(`LOAD success -> ${inserted} rows inserted into ${tableName} (source: ${data.source || 'uploaded'})`, 'success');
+                        if (data.rows_seen && data.rows_seen !== inserted) {
+                            logConsole(`LOAD notice: ${data.rows_seen} rows read, ${data.rows_sent || inserted} sent after cleaning/dedup`, 'warn');
+                        }
+                        showMessage(`Load complete. Inserted ${inserted} rows.`, 'success');
+                    } catch (err) {
+                        console.error(err);
+                        setStageStatus('load', `Load failed for ${tableName}`, '');
+                        logConsole(`LOAD failed: ${err.message || err}`, 'error');
+                        showMessage(`Load failed: ${err.message || err}`, 'error');
+                }
+            });
+        });
+
+        document.getElementById('checkBtn').addEventListener('click', async () => {
+            const flight = document.getElementById('flightInput').value.trim();
+            if (!flight) return showMessage('Flight number is required (flight_id).', 'error');
+            const passengerId = document.getElementById('passengerIdInput').value.trim();
+
+            renderKafkaLoading('Checking data mart, then searching Kafka for this flight...');
+            setKafkaStatus('searching', 'Checking data mart + Kafka...');
+            try {
+                const resp = await fetch(API_ENDPOINTS.validateFlight, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ flight, passenger_id: passengerId || null, max_scan: 2000, timeout_seconds: 10 })
+                });
+                if (!resp.ok) {
+                    const errText = await resp.text();
+                    throw new Error(errText || `Validation failed with ${resp.status}`);
+                }
+                const data = await resp.json();
+                renderKafkaResult(data);
+                const kafkaScan = data.kafka?.scanned || 0;
+                const topicLabel = (data.kafka && data.kafka.topic) || data.kafka?.matches?.[0]?.topic || data.topic || 'topic';
+                setKafkaStatus('ready', `Kafka: scanned ${kafkaScan} msgs on ${topicLabel}`);
+                showMessage(data.eligible ? 'Eligible record found' : (data.eligibility_reason || 'Completed check'), data.eligible ? 'success' : 'info');
+            } catch (err) {
+                renderKafkaError(err);
+                setKafkaStatus('error', 'Kafka: search failed');
+                showMessage(`Kafka search failed: ${err.message || err}`, 'error');
+            }
+        });
+
+                function renderKafkaLoading(text) {
+            const resultBox = document.getElementById('resultBox');
+            resultBox.className = 'result-box';
+            resultBox.textContent = text;
+            const meta = document.getElementById('kafkaMeta');
+            if (meta) meta.textContent = '';
+        }
+
+        function renderKafkaError(err) {
+            const resultBox = document.getElementById('resultBox');
+            resultBox.className = 'result-box not-eligible';
+            resultBox.textContent = `Validation failed: ${err.message || err}`;
+            const meta = document.getElementById('kafkaMeta');
+            if (meta) meta.textContent = '';
+        }
+
+        function renderKafkaResult(data) {
+            const resultBox = document.getElementById('resultBox');
+            const meta = document.getElementById('kafkaMeta');
+            const dataMart = (data && data.data_mart) || {};
+            const kafkaResult = data && data.kafka;
+
+            if (!dataMart.found) {
+                resultBox.className = 'result-box not-eligible';
+                resultBox.textContent = (data && data.eligibility_reason) || 'Flight not found in data mart for validation.';
+                if (meta) meta.textContent = dataMart.reason || 'Data mart check failed: no passenger rows for this flight.';
+                return;
+            }
+
+            const matches = kafkaResult && Array.isArray(kafkaResult.matches) ? kafkaResult.matches : [];
+            if (!matches.length) {
+                resultBox.className = 'result-box not-eligible';
+                const topicLabel = (kafkaResult && kafkaResult.topic) || 'unknown';
+                const scanned = (kafkaResult && kafkaResult.scanned) || 0;
+                resultBox.textContent = (kafkaResult && kafkaResult.eligibility_reason) || (data && data.eligibility_reason) || 'No matching records found in Kafka.';
+                if (meta) meta.textContent = `Data mart: flight exists. Kafka topic ${topicLabel} scanned ${scanned} messages`;
+                return;
+            }
+
+            const match = matches[0];
+            const eligibleClass = match.eligible ? 'eligible' : 'not-eligible';
+            const delayText = match.delay_minutes !== null && match.delay_minutes !== undefined ? `${match.delay_minutes} mins` : 'N/A';
+            const samplePassenger = dataMart.sample && (dataMart.sample.full_name || dataMart.sample.passenger_key);
+            const samplePassengerId = dataMart.sample && dataMart.sample.passenger_key;
+            resultBox.className = `result-box ${eligibleClass}`;
+            resultBox.innerHTML = `
+                <div class="result-title">${match.eligible ? 'Eligible for Insurance Claim' : 'Not Eligible'}</div>
+                <div><strong>Reason:</strong> ${match.eligibility_reason}</div>
+                <div class="result-grid" style="margin-top:6px;">
+                    <span><strong>Flight:</strong> ${match.flight_id || 'N/A'}</span>
+                    <span><strong>Status:</strong> ${match.status || 'Unknown'}</span>
+                    <span><strong>Delay:</strong> ${delayText}</span>
+                    <span><strong>Updated:</strong> ${match.update_time || 'N/A'}</span>
+                    <span><strong>Passenger:</strong> ${samplePassenger || 'Passenger present'}</span>
+                    <span><strong>Passenger ID (data mart):</strong> ${samplePassengerId || 'N/A'}</span>
+                </div>
+            `;
+            if (meta) {
+                const partition = match.partition !== undefined && match.partition !== null ? match.partition : '-';
+                const offset = match.offset !== undefined && match.offset !== null ? match.offset : '-';
+                const scanned = (kafkaResult && kafkaResult.scanned) || 0;
+                meta.textContent = `Data mart: flight exists. Topic ${match.topic || (kafkaResult && kafkaResult.topic) || 'unknown'} | Partition ${partition} | Offset ${offset} | Scanned ${scanned} messages`;
+            }
+        }
+
+// Validation renderer removed; flight-only Kafka eligibility is used now.
+
+        function setKafkaStatus(state, text) {
+            const el = document.getElementById('kafkaStatus');
+            if (!el) return;
+            const classMap = { ready: 'up', searching: 'pending', error: 'down', idle: 'checking' };
+            el.textContent = text;
+            el.className = `backend-status ${classMap[state] || 'checking'}`;
+        }
+
+        function analyzeCsv(file) {
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                const text = evt.target.result;
+                const firstLine = text.split(/\r?\n/).find(line => line.trim());
+                if (!firstLine) return showMessage('CSV appears empty. Please verify content.', 'error');
+                const headers = firstLine.split(',').map(h => h.trim()).filter(Boolean);
+                detectedHeaders = headers;
+                detectedProfile = detectProfile(headers);
+                renderProfile(detectedProfile, headers);
+            };
+            reader.onerror = () => showMessage('Could not read file. Please try again.', 'error');
+            reader.readAsText(file);
+        }
+
+        async function runTransform(file, profile) {
+            showMessage(`Running ${profile.script} (Transform)...`, 'info');
+            setStageStatus('transform', `Transforming with ${profile.script}`, 'pending');
+            logConsole(`TRANSFORM start -> ${profile.script}`, 'info');
+            try {
+                const backendOk = await checkBackend();
+                if (!backendOk) {
+                    setStageStatus('transform', 'Transform blocked: backend unavailable', '');
+                    return;
+                }
+                const form = new FormData();
+                form.append('file', file);
+                form.append('profile', profile.name);
+                form.append('script', profile.script);
+                form.append('target', profile.loadTarget);
+                const resp = await fetch(API_ENDPOINTS.transform, { method: 'POST', body: form });
+                if (!resp.ok) {
+                    const errText = await resp.text();
+                    throw new Error(`Backend returned ${resp.status}: ${errText}`);
+                }
+                const data = await resp.json();
+                (data.logs || []).forEach(line => logConsole(line, 'info'));
+                if (data.stderr) logConsole(data.stderr, 'error');
+                setStageStatus('transform', `Transform complete via ${profile.script}`, 'done');
+                setStageStatus('load', `Ready to load into ${profile.loadTarget}`, 'ready');
+                showMessage('Transform complete. Load step is ready.', 'success');
+                logConsole('TRANSFORM success', 'success');
+            } catch (err) {
+                logConsole(`TRANSFORM failed: ${err.message || err}`, 'error');
+                showMessage(`Transform failed: ${err.message || err}. Ensure backend API is running at ${API_ENDPOINTS.transform}.`, 'error');
+                setStageStatus('transform', 'Transform failed', '');
+            }
+        }
+
+        function detectProfile(headers) {
+            const normalized = headers.map(h => h.toLowerCase());
+            const normalizedNoUnderscore = normalized.map(h => h.replace(/_/g, ''));
+            const hasHeader = (req) => {
+                const clean = req.toLowerCase();
+                return normalized.includes(clean) || normalizedNoUnderscore.includes(clean.replace(/_/g, ''));
+            };
+            let best = null;
+            columnProfiles.forEach((profile) => {
+                const overlap = profile.required.filter(req => hasHeader(req)).length;
+                const coverage = overlap / profile.required.length;
+                const score = coverage + (overlap / Math.max(1, normalized.length));
+                if (!best || score > best.score) best = { profile, overlap, coverage, score };
+            });
+            if (best && best.coverage >= 0.5) return { ...best.profile, overlap: best.overlap, coverage: best.coverage };
+            return null;
+        }
+
+        function renderProfile(profile, headers) {
+            const scriptEl = document.getElementById('profileScript');
+            const loadEl = document.getElementById('profileLoadTarget');
+            const confEl = document.getElementById('profileConfidence');
+            const chipRow = document.getElementById('profileColumns');
+            chipRow.innerHTML = '';
+
+            if (!profile) {
+                scriptEl.textContent = 'No matching cleanser found yet';
+                loadEl.textContent = '--';
+                confEl.textContent = 'Low';
+                setStageStatus('transform', 'No cleanser detected. Check headers.', '');
+                setStageStatus('load', 'Pending transform...', '');
+                return;
+            }
+
+            const normalized = headers.map(h => h.toLowerCase());
+            const normalizedNoUnderscore = normalized.map(h => h.replace(/_/g, ''));
+            const hasHeader = (req) => {
+                const clean = req.toLowerCase();
+                return normalized.includes(clean) || normalizedNoUnderscore.includes(clean.replace(/_/g, ''));
+            };
+            const missing = profile.required.filter(req => !hasHeader(req));
+
+            scriptEl.textContent = `${profile.script} (${profile.name})`;
+            loadEl.textContent = profile.loadTarget;
+            confEl.textContent = `${Math.round(profile.coverage * 100)}% (${profile.notes})`;
+
+            headers.forEach(h => {
+                const chip = document.createElement('span');
+                chip.textContent = h;
+                chip.className = 'chip ' + (profile.required.includes(h.toLowerCase()) ? 'match' : 'extra');
+                chipRow.appendChild(chip);
+            });
+            missing.forEach(m => {
+                const chip = document.createElement('span');
+                chip.textContent = `${m} (missing)`;
+                chip.className = 'chip missing';
+                chipRow.appendChild(chip);
+            });
+
+            setStageStatus('transform', `Detected ${profile.name} dataset -> ${profile.script}`, 'ready');
+            setStageStatus('load', `Waiting for transform to finish for ${profile.loadTarget}`, '');
+        }
+
+        function setStageStatus(stage, text, statusClass) {
+            const el = document.getElementById(`${stage}Status`);
+            el.textContent = text;
+            el.className = `stage-status ${statusClass || ''}`.trim();
+        }
+
+        function toSnake(str) {
+            return str
+                .replace(/\s+/g, "_")
+                .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+                .toLowerCase();
+        }
+
+        function parseCsvToObjects(file, callback) {
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                const lines = evt.target.result.split(/\r?\n/).filter(l => l.trim());
+                if (lines.length === 0) return showMessage('CSV is empty.', 'error');
+                const headers = lines[0].split(',').map(h => h.trim());
+                const records = lines.slice(1).map(line => {
+                    const cols = line.split(',').map(c => c.trim());
+                    const obj = {};
+                    headers.forEach((h, idx) => {
+                        const key = toSnake(h);
+                        obj[key] = cols[idx];
+                    });
+                    return obj;
+                });
+                callback(records);
+            };
+            reader.onerror = () => showMessage('Failed to read CSV for load.', 'error');
+            reader.readAsText(file);
+        }
+
+        function showMessage(message, type) {
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = message;
+            statusMessage.style.display = 'block';
+            statusMessage.className = 'status-message ' + (type === 'success' ? 'success' : type === 'error' ? 'not-eligible' : 'info');
+        }
+
+        function logConsole(text, level = 'info') {
+            const consoleEl = document.getElementById('etlConsole');
+            const line = document.createElement('div');
+            line.className = `log-${level}`;
+            line.textContent = text;
+            consoleEl.appendChild(line);
+            if (consoleEl.childNodes.length > 400) {
+                consoleEl.removeChild(consoleEl.firstChild);
+            }
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function clearConsole() {
+            const consoleEl = document.getElementById('etlConsole');
+            consoleEl.innerHTML = '';
+        }
+
+        function setBackendStatus(state, text) {
+            const el = document.getElementById('backendStatus');
+            if (!el) return;
+            el.textContent = text;
+            el.className = `backend-status ${state}`;
+        }
+
+        async function checkBackend() {
+            setBackendStatus('checking', `Backend: checking ${API_ENDPOINTS.transform}`);
+            try {
+                const resp = await fetch(API_ENDPOINTS.transform, { method: 'OPTIONS' });
+                if (resp.ok) {
+                    setBackendStatus('up', `Backend UP at ${API_ENDPOINTS.transform}`);
+                    return true;
+                }
+                setBackendStatus('warn', `Backend reachable but returned ${resp.status}`);
+                return false;
+            } catch (e) {
+                setBackendStatus('down', `Backend DOWN. Start server at ${API_ENDPOINTS.transform}`);
+                logConsole(`Backend check failed: ${e}`, 'error');
+                return false;
+            }
+        }
+
+        setKafkaStatus('idle', 'Kafka: waiting to search');
+        // Kick off initial backend check
+        checkBackend();
+    </script>
+</body>
+</html>
+

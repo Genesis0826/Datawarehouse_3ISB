@@ -1,0 +1,2 @@
+run_id,run_start_at,run_end_at,status,input_rows,valid_rows_upserted,quarantined_rows,changed_passengers,reused_keys,new_keys_generated,error_message,output_files
+20251211_034317,2025-12-11T03:43:17.836447+08:00,2025-12-11T03:43:22.010842+08:00,success,2831,1683,1148,0,0,1683,,"['passenger_key_mapping.csv', 'clean_passengers.csv', 'passenger_quarantine.csv']"

@@ -1,0 +1,11 @@
+TransactionID,datekey,passengerkey,flightkey,ticketprice,taxes,baggagefees,totalamount
+40004,20-Jan-23,,WN500,170.00,17.00,0.00,187.00,2025-12-11 03:37:41,Missing PassengerID/FlightID
+40011,2023-01-27,P00111,,680.00,68.00,0.00,748.00,2025-12-11 03:37:41,Missing PassengerID/FlightID
+40032,02/17/2023,,F9900,90.00,9.00,$50.00,149.00,2025-12-11 03:37:41,Missing PassengerID/FlightID
+40010,25-Jan-23,P00110,BA244,720.00,72.00,$40.00,832.00,2025-12-11 03:37:41,Duplicate TransactionID
+40004,20-Jan-23,,WN500,170.00,17.00,0.00,187.00,2025-12-11 03:52:41,Missing PassengerID/FlightID
+40011,2023-01-27,P00111,,680.00,68.00,0.00,748.00,2025-12-11 03:52:41,Missing PassengerID/FlightID
+40032,02/17/2023,,F9900,90.00,9.00,$50.00,149.00,2025-12-11 03:52:41,Missing PassengerID/FlightID
+40010,25-Jan-23,P00110,BA244,720.00,72.00,$40.00,832.00,2025-12-11 03:52:41,Duplicate TransactionID
+10010a,10-01-2023,,ua 300,United,550.00,TBD,40,590,2025-12-11 04:22:52,Missing PassengerID/FlightID
+10001,20230199,P2011,WN500,WN,0.00,15.00,0.00,0.00,Corporate,2025-12-11 04:22:58,passenger_key not in dim_passenger

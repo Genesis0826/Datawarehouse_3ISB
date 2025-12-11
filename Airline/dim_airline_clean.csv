@@ -1,0 +1,712 @@
+airline_key,airline_name,alliance
+2K,Air Europa,Skyteam
+4U,Germanwings,No Alliance
+5Z,Cemair,No Alliance
+8U,Afriqiyah Airways,No Alliance
+9K,Cape Air,No Alliance
+9V,Avior Airlines,No Alliance
+A5,Hop!,No Alliance
+A7,Air Arabia,No Alliance
+AE,Mandarin Airlines,No Alliance
+AG,Arkefly,No Alliance
+AH,Air Algérie,No Alliance
+AJ,Aerojet,No Alliance
+AL,Air Libya,No Alliance
+AO,Avianca Costa Rica,No Alliance
+AP,Albastar,No Alliance
+AT,Royal Air Maroc,Oneworld
+AW,Air Botswana,No Alliance
+AZ,Ita Airways,Skyteam
+B2,Belavia,Skyteam
+B3,Bhutan Airlines,No Alliance
+BB,Seaborne Airlines,No Alliance
+BE,Flybe,No Alliance
+BF,Bluebird Airways,No Alliance
+BG,Biman Bangladesh Airlines,No Alliance
+BH,Hawkair,No Alliance
+BJ,Nouvelair,No Alliance
+BM,Bravo Airways,No Alliance
+BN,Budgetair,No Alliance
+BQ,Binter Canarias,No Alliance
+BS,Business Aviation,No Alliance
+BW,Caribbean Airlines,No Alliance
+BX,Air Seoul,No Alliance
+BY,Tui Airways,No Alliance
+C3,China United Airlines,No Alliance
+CC,Cambodia Angkor Air,No Alliance
+CD,Corendon Dutch Airlines,No Alliance
+CE,Circle Air,No Alliance
+CF,China Fly,No Alliance
+CH,China Helicopter,No Alliance
+CL,Lufthansa Cityline,Star Alliance
+CY,Cyprus Airways,No Alliance
+D0,Westjet,No Alliance
+DA,Dan-Air,No Alliance
+DB,British Midland,No Alliance
+DC,Dream Air,No Alliance
+DD,Nok Air,No Alliance
+DE,Condor,No Alliance
+DF,Malmö Aviation,No Alliance
+DH,Discovery Airways,No Alliance
+DI,Blue Islands,No Alliance
+DK,Thomas Cook Airlines Scandinavia,No Alliance
+DM,Air Malta,No Alliance
+DN,Danish Air Transport,No Alliance
+DO,Air Do,No Alliance
+DQ,Coastal Air,No Alliance
+DU,Air Cairo,No Alliance
+DV,Scat Airlines,No Alliance
+DW,Kyrgyzstan Air,No Alliance
+DX,Dat Danish Air Transport,No Alliance
+E3,Air Nippon,No Alliance
+E4,Spirit Of Manila Airlines,No Alliance
+E5,Air Arabia Egypt,No Alliance
+E7,Equatorial Congo Airlines,No Alliance
+E9,Evelop Airlines,No Alliance
+EA,Eastar Jet,No Alliance
+EB,Boliviana De Aviación,No Alliance
+EC,Avianca Ecuador,No Alliance
+ED,Edelweiss Air,Star Alliance
+EL,Atlasjet,No Alliance
+EM,Empire Airlines,No Alliance
+EN,Air Dolomiti,Star Alliance
+EO,Eos Airlines,No Alliance
+EP,Aseman Airlines,No Alliance
+ER,Star Marianas Air,No Alliance
+ES,Egyptair Cargo,No Alliance
+EU,Chengdu Airlines,No Alliance
+EV,Expressjet,No Alliance
+EW,Eurowings,No Alliance
+EX,Exin,No Alliance
+F2,Safair,No Alliance
+F3,Flyadeal,No Alliance
+F5,Air Iceland Connect,No Alliance
+FA,Flysafair,No Alliance
+FC,Finncomm Airlines,No Alliance
+FE,Far Eastern Air Transport,No Alliance
+FG,Ariana Afghan Airlines,No Alliance
+FH,Juneyao Airlines,No Alliance
+FI,Icelandair,No Alliance
+FK,Afrijet,No Alliance
+FL,Airtran Airways,No Alliance
+FM,Shanghai Airlines,Star Alliance
+FP,Air Finland,No Alliance
+FS,Inter Islands Airlines,No Alliance
+FT,Futura International Airways,No Alliance
+FW,Flynamibia,No Alliance
+FX,Fedex Express,No Alliance
+G3,Gol Linhas Aéreas,No Alliance
+GB,United Feeder Service,No Alliance
+GC,Grand Canyon Airlines,No Alliance
+GD,Air Guinee,No Alliance
+GE,Transasia Airways,No Alliance
+GG,Air Grenada,No Alliance
+GH,Globus Airlines,No Alliance
+GM,Chair Airlines,No Alliance
+GN,Air Gabon,No Alliance
+GO,Go First,No Alliance
+GQ,Air Guyane,No Alliance
+GR,Aurigny Air Services,No Alliance
+GT,Air Guilin,No Alliance
+GU,Air Guam,No Alliance
+GV,Grant Aviation,No Alliance
+GW,Getjet Airlines,No Alliance
+GX,Gx Airlines,No Alliance
+GY,Colorful Guizhou Airlines,No Alliance
+GZ,Air Mozambique,No Alliance
+H1,Hi Fly,No Alliance
+H2,Sky Airline,No Alliance
+H4,Hellenic Imperial Airways,No Alliance
+HA,Hawaiian Airlines,No Alliance
+HB,Hainan Airlines,No Alliance
+HC,Atlas Air,No Alliance
+HD,Air Do,No Alliance
+HE,Hellas Jet,No Alliance
+HF,Hifly,No Alliance
+HG,Niki,No Alliance
+HH,Air Albania,No Alliance
+HI,Pakistan International Airlines,No Alliance
+HK,Hunnu Air,No Alliance
+HL,Hebei Airlines,No Alliance
+HM,Air Seychelles,No Alliance
+HN,Hankook Airline,No Alliance
+HP,America West,No Alliance
+HR,Hahn Air,No Alliance
+HS,Air Hainan,No Alliance
+HT,Hongtu Airlines,No Alliance
+HW,Iberia Express,Oneworld
+HY,Uzbekistan Airways,No Alliance
+HZ,Aurora Airlines,No Alliance
+I2,Ibc Airways,No Alliance
+I3,Ata Airlines,No Alliance
+I4,Interavia Airlines,No Alliance
+I6,Indigo,No Alliance
+I7,Air India Express,Star Alliance
+I8,Int'Air Îles,No Alliance
+IC,Air India,Star Alliance
+IF,Volotea,No Alliance
+IG,Meridiana,No Alliance
+IH,Israir Airlines,No Alliance
+II,International Airlines,No Alliance
+IJ,Spring Airlines Japan,No Alliance
+IK,Skylane Airlines,No Alliance
+IL,Islandsflug,No Alliance
+IM,Air Livonia,No Alliance
+IN,Med-View Airlines,No Alliance
+IO,Iraero,No Alliance
+IP,Air Illinois,No Alliance
+IQ,Qazaq Air,No Alliance
+IS,Island Express,No Alliance
+IU,Air Italy,No Alliance
+IW,Wings Air,No Alliance
+IX,Air India Express,Star Alliance
+IY,Yemenia,No Alliance
+J0,Jet4You,No Alliance
+J2,Azerbaijan Airlines,No Alliance
+J4,Badr Airlines,No Alliance
+J5,Alaska Central Express,No Alliance
+J7,Nordstar Airlines,No Alliance
+J8,Bangsamoro Airways,No Alliance
+J9,Jazeera Airways,No Alliance
+JA,Jetsmart,No Alliance
+JB,Helijet,No Alliance
+JC,Scoot,No Alliance
+JF,J Air,No Alliance
+JG,Nippon Cargo Airlines,No Alliance
+JH,Solaseed Air,No Alliance
+JI,Myair,No Alliance
+JK,Sunexpress,No Alliance
+JM,Jambojet,No Alliance
+JO,Jonika Airways,No Alliance
+JS,Air Koryo,No Alliance
+JU,Air Serbia,No Alliance
+JV,Perimeter Aviation,No Alliance
+JX,Japan Air Commuter,Star Alliance
+K2,Kavminvodyavia,No Alliance
+K3,Karthago Airlines,No Alliance
+K4,Silk Way West Airlines,No Alliance
+K5,Katekavia,No Alliance
+K6,Khors Air,No Alliance
+K7,Koralblue Airlines,No Alliance
+K9,Kuzu Airlines Cargo,No Alliance
+KA,Cathay Dragon,No Alliance
+KB,Kunming Airlines,No Alliance
+KC,Air Astana,No Alliance
+KD,Kandahar Airways,No Alliance
+KG,Kogalymavia,No Alliance
+KH,Cambodia Bayon Airlines,No Alliance
+KI,Kish Air,No Alliance
+KK,Atlasglobal,No Alliance
+KM,Air Malta,No Alliance
+KO,Kompass Airlines,No Alliance
+KP,Krasair,No Alliance
+KR,Cambodia Angkor Air,No Alliance
+KT,Karat,No Alliance
+KW,Kyrgyz Airlines,No Alliance
+KZ,Ana Cargo,Star Alliance
+L3,Ltu International,No Alliance
+L4,Llc Airlines,No Alliance
+L5,Laser Airlines,No Alliance
+L6,Libyan Airlines,No Alliance
+L7,Liberty Airways,No Alliance
+LB,Limba Airlines,No Alliance
+LC,Lufthansa Cargo,Star Alliance
+LD,Dragonair,No Alliance
+LE,Lanmei Airlines,No Alliance
+LG,Luxair,No Alliance
+LI,Leeward Islands Air Transport,No Alliance
+LJ,Jin Air,No Alliance
+LK,Lao Skyway,No Alliance
+LL,Lauda,No Alliance
+LM,Tap Express,Star Alliance
+LN,Libyan Arab Airlines,No Alliance
+LP,Lan Peru,No Alliance
+LQ,Lanmei Airlines,No Alliance
+LR,Lacsa,No Alliance
+LT,Lithuanian Airlines,No Alliance
+LU,Latam Argentina,No Alliance
+LV,Level,No Alliance
+LW,Pacific Wings,No Alliance
+M2,Maldivian,No Alliance
+M3,Mng Airlines,No Alliance
+M6,Avianca Costa Rica,No Alliance
+M7,Masair,No Alliance
+M8,Mayair,No Alliance
+M9,Mahan Air,No Alliance
+MA,Maple Air,No Alliance
+MB,Mistral Air,No Alliance
+MC,Mars Rk,No Alliance
+MD,Middle East Airlines,No Alliance
+MG,Mega Maldives,No Alliance
+MI,Silkair,No Alliance
+MJ,Malawi Airlines,No Alliance
+MK,Air Mauritius,No Alliance
+ML,Malaysia-Negotino Airlines,No Alliance
+MO,Mokulele Airlines,No Alliance
+MP,Martinair,No Alliance
+MR,Mauritania Airlines,No Alliance
+MT,Thomas Cook Airlines,No Alliance
+MV,Air Mediterranean,No Alliance
+MW,Mokulele Airlines,No Alliance
+MX,Maxjet Airways,No Alliance
+MY,Myair,No Alliance
+MZ,Merpati Nusantara,No Alliance
+N2,Nordic Regional Airlines,No Alliance
+N4,Norwegian Air Argentina,No Alliance
+N5,Norwegian Air Uk,No Alliance
+N6,Norwegian Air Sweden,No Alliance
+N7,North-Wright Airways,No Alliance
+N8,North American Airlines,No Alliance
+N9,Nesma Airlines,No Alliance
+NA,North American Airlines,No Alliance
+NB,Norwegian Air Shuttle,No Alliance
+NC,Nokscoot,No Alliance
+ND,Nordic Airways,No Alliance
+NG,Nigeria Airways,No Alliance
+NI,Niki,No Alliance
+NJ,Nordic Regional Airlines,No Alliance
+NL,Niger Airlines,No Alliance
+NM,National Airways Corporation,No Alliance
+NO,Neos,No Alliance
+NP,Nile Air,No Alliance
+NR,Nauru Airlines,No Alliance
+NS,Hebei Airlines,No Alliance
+NT,Binter Canarias,No Alliance
+NU,Japan Transocean Air,No Alliance
+NV,Novoair,No Alliance
+NW,Northwest Airlines,No Alliance
+NX,Air Macau,No Alliance
+NY,Nayzak Air Transport,No Alliance
+O2,Olt Express,No Alliance
+O3,Yangtze River Express,No Alliance
+O4,Onechina,No Alliance
+O6,Avianca Brazil,No Alliance
+O7,Overland Airways,No Alliance
+OA,Olympic Air,No Alliance
+OB,Boliviana De Aviación,No Alliance
+OC,Omni Air International,No Alliance
+OE,Lauda Europe,No Alliance
+OG,Nordic Regional Airlines,No Alliance
+OH,Comair,No Alliance
+OI,Nouvelair,No Alliance
+OM,Mongolian Airlines,No Alliance
+OP,Thomas Cook Airlines Belgium,No Alliance
+OQ,Chongqing Airlines,No Alliance
+OR,Tui Airlines Netherlands,No Alliance
+OW,Air Arabia Abu Dhabi,No Alliance
+OX,Orient Thai Airlines,No Alliance
+OY,Andes Líneas Aéreas,No Alliance
+P2,Papillon Airways,No Alliance
+P3,Precision Air,No Alliance
+P4,Pan African Airways,No Alliance
+PA,Provincial Airlines,No Alliance
+PB,Pacific Coastal Airlines,No Alliance
+PE,People'S Viennaline,No Alliance
+PF,Primera Air,No Alliance
+PG,Bangkok Airways,No Alliance
+PH,Polynesian Airlines,No Alliance
+PI,Pacific Airlines,No Alliance
+PJ,Air Saint-Pierre,No Alliance
+PK,Pakistan International Airlines,No Alliance
+PL,Pal Express,No Alliance
+PM,Canaryfly,No Alliance
+PO,Polar Air Cargo,No Alliance
+PP,Papillon Airways,No Alliance
+PQ,Asia Pacific Airlines,No Alliance
+PS,Ukraine International Airlines,No Alliance
+PT,Saudia,Star Alliance
+PU,Pluna,No Alliance
+PW,Palau Airways,No Alliance
+PY,Martinair,No Alliance
+Q3,Qatar Airways Cargo,Oneworld
+QG,Citilink,No Alliance
+QH,Bamboo Airways,No Alliance
+QK,Jetstar Japan,No Alliance
+QL,Qatar Airways Cargo,Oneworld
+QN,Qatar Airways Cargo,Oneworld
+QO,Qatar Airways Cargo,Oneworld
+QP,Qatar Airways Cargo,Oneworld
+QQ,Qantaslink,No Alliance
+QT,Avianca Cargo,No Alliance
+QU,Satena,No Alliance
+QV,Lao Airlines,No Alliance
+QW,Qatar Airways Cargo,Oneworld
+QY,Qatar Airways Cargo,Oneworld
+QZ,Indonesia Airasia,No Alliance
+R2,Orenair,No Alliance
+R3,Yakutia Airlines,No Alliance
+R5,Jordan Aviation,No Alliance
+R6,Royal Flight,No Alliance
+R7,Air Nostrum,No Alliance
+R9,Royal Falcon,No Alliance
+RA,Royal Nepal Airlines,No Alliance
+RC,Air Atlanta Icelandic,No Alliance
+RD,Air Bagan,No Alliance
+RE,Air Juan,No Alliance
+RF,Condor,No Alliance
+RG,Air Togo,No Alliance
+RH,Ram Air Freight,No Alliance
+RI,Nam Air,No Alliance
+RK,Atlasglobal Ukraine,No Alliance
+RL,Royal Phnom Penh Airways,No Alliance
+RQ,Kam Air,No Alliance
+RR,Atlasglobal,No Alliance
+RS,Air Seoul,No Alliance
+RT,Air Baltic,No Alliance
+RU,Russia State Transport,No Alliance
+RV,Air Canada Rouge,Star Alliance
+RW,Air Rwanda,No Alliance
+RX,Avirex,No Alliance
+S0,Sprintair,No Alliance
+S2,Jet Lite,No Alliance
+S3,Sama Airlines,No Alliance
+S4,Sata International,No Alliance
+S5,Shuttle America,No Alliance
+S6,Avient Aviation,No Alliance
+S7,S7 Airlines,No Alliance
+S8,Sunexpress,No Alliance
+S9,Sun Air,No Alliance
+SB,Air Calédonie International,No Alliance
+SD,Sudan Airways,No Alliance
+SE,Xl Airways France,No Alliance
+SF,Safair,No Alliance
+SH,Sharp Airlines,No Alliance
+SI,Skymark Airlines,No Alliance
+SJ,Sriwijaya Air,No Alliance
+SL,Thai Lion Air,No Alliance
+SM,Air Cairo,No Alliance
+SO,Solar Air,No Alliance
+SP,Air Comet,No Alliance
+SR,Swissair,No Alliance
+SS,Air Senegal,No Alliance
+ST,Germania,No Alliance
+SX,Skywork Airlines,No Alliance
+SY,Sun Country Airlines,No Alliance
+SZ,Somon Air,No Alliance
+T2,Twin Jet,No Alliance
+T3,Eastern Airways,No Alliance
+T4,Tunisavia,No Alliance
+T5,Turkmenistan Airlines,No Alliance
+T6,Tacv,No Alliance
+T7,Twin Jet,No Alliance
+TA,Taca,No Alliance
+TB,Tui Fly Belgium,No Alliance
+TC,Air Tanzania,No Alliance
+TD,Air Ivoire,No Alliance
+TE,Thomas Cook Airlines,No Alliance
+TF,Thomas Cook Airlines Scandinavia,No Alliance
+TH,Tar Heel Aviation,No Alliance
+TI,Tropical Airways,No Alliance
+TJ,Tradewind Aviation,No Alliance
+TL,Airnorth,No Alliance
+TM,Lam Mozambique Airlines,No Alliance
+TN,Air Tahiti Nui,No Alliance
+TQ,Tag Aviation,No Alliance
+TU,Tunisair,No Alliance
+TW,T'Way Air,No Alliance
+TX,Air Caraïbes,No Alliance
+TY,Tradewind Aviation,No Alliance
+U3,Astraeus,No Alliance
+U4,Mycargo Airlines,No Alliance
+U6,Ukraine Air Enterprise,No Alliance
+U8,Ural Airlines,No Alliance
+UB,Myanmar Airways International,No Alliance
+UC,Lan Chile,No Alliance
+UD,Uganda Airlines,No Alliance
+UE,Avianca Argentina,No Alliance
+UF,Um Airlines,No Alliance
+UG,Tunisavia,No Alliance
+UH,Atlasjet Ukraine,No Alliance
+UK,Vistara,No Alliance
+UM,Air Zimbabwe,No Alliance
+UP,Bahamasair,No Alliance
+UR,Carpatair,No Alliance
+US,Us Airways,No Alliance
+UT,Utair Aviation,No Alliance
+UU,Air Austral,No Alliance
+UW,Air Senegal,No Alliance
+UY,Cubana De Aviación,No Alliance
+UZ,Buraq Air,No Alliance
+V0,Volaris Costa Rica,No Alliance
+V1,Valuair,No Alliance
+V2,Valuair,No Alliance
+V3,Air Via,No Alliance
+V4,Virgin Nigeria,No Alliance
+V5,Virgin America,No Alliance
+V7,Volotea,No Alliance
+V8,Vietravel Airlines,No Alliance
+V9,Vivaaerobus,No Alliance
+VC,Virgin Canada,No Alliance
+VD,Virgin America,No Alliance
+VG,Virgin Express,No Alliance
+VH,Virgin Nigeria,No Alliance
+VI,Virgin America,No Alliance
+VJ,Vietjet Air,No Alliance
+VK,Viking Airlines,No Alliance
+VL,Virgin America,No Alliance
+VM,Virgin America,No Alliance
+VO,Volaris,No Alliance
+VP,Virgin Pacific,No Alliance
+VQ,Virgin America,No Alliance
+VR,Tacv,No Alliance
+VT,Virgin Australia,No Alliance
+VU,Virgin Australia,No Alliance
+VV,Vivaaerobus,No Alliance
+VW,Volaris,No Alliance
+VX,Virgin America,No Alliance
+VZ,Thai Vietjet Air,No Alliance
+W2,Flyegypt,No Alliance
+W4,Wizz Air Malta,No Alliance
+W7,Wizz Air Abu Dhabi,No Alliance
+W8,Cargojet,No Alliance
+WA,Klm Cityhopper,Skyteam
+WB,Rwandair,No Alliance
+WD,World Airways,No Alliance
+WE,Nokscoot,No Alliance
+WF,Widerøe,No Alliance
+WG,Canjet,No Alliance
+WH,Westjet Encore,No Alliance
+WI,Wizz Air,No Alliance
+WJ,Wizz Air Uk,No Alliance
+WK,Edelweiss Air,Star Alliance
+WL,World Atlantic Airlines,No Alliance
+WM,Winair,No Alliance
+WO,Swoop,No Alliance
+WQ,Swift Air,No Alliance
+WR,Westjet,No Alliance
+WT,Swift Air,No Alliance
+WU,Flyegypt,No Alliance
+WV,Wizz Air,No Alliance
+WW,Wow Air,No Alliance
+WZ,Myair,No Alliance
+X5,S7 Airlines,No Alliance
+XA,Airasia Japan,No Alliance
+XB,Airasia Japan,No Alliance
+XC,Corendon Airlines,No Alliance
+XE,Expressjet,No Alliance
+XG,Sunexpress,No Alliance
+XJ,Nokscoot,No Alliance
+XK,Air Corsica,No Alliance
+XL,Avianca Costa Rica,No Alliance
+XM,Air Europa,No Alliance
+XN,Norwegian Air Uk,No Alliance
+XO,Allegiant Air,No Alliance
+XQ,Sunexpress,No Alliance
+XR,Sundair,No Alliance
+XS,Sunexpress,No Alliance
+XT,Air Tindi,No Alliance
+XU,Sunexpress,No Alliance
+XV,Sunexpress,No Alliance
+XW,Nokscoot,No Alliance
+Y2,Yakutia Airlines,No Alliance
+Y5,Easyjet Europe,No Alliance
+Y6,Avianca El Salvador,No Alliance
+Y7,Nordstar Airlines,No Alliance
+Y8,Yangtze River Express,No Alliance
+Y9,Yakutia Airlines,No Alliance
+YK,Avianca Honduras,No Alliance
+YL,Air Algérie,No Alliance
+YN,Air Creebec,No Alliance
+YO,Andes Líneas Aéreas,No Alliance
+YR,Yellow Air Taxi,No Alliance
+YT,Yan Air,No Alliance
+YU,Yunnan Airlines,No Alliance
+YW,Air Nostrum,No Alliance
+YX,Republic Airways,No Alliance
+YY,Yangtze River Express,No Alliance
+YZ,Yakutia Airlines,No Alliance
+Z3,Air Rarotonga,No Alliance
+Z6,Zimbabwe Airways,No Alliance
+Z7,Air Zimbabwe,No Alliance
+Z9,Zagros Airlines,No Alliance
+ZA,Amaszonas,No Alliance
+ZB,Air Albania,No Alliance
+ZE,Eznis Airways,No Alliance
+ZF,Air Zim,No Alliance
+AC,Air Canada,Star Alliance
+AV,Avianca,Star Alliance
+OU,Croatia Airlines,Star Alliance
+MS,Egyptair,Star Alliance
+BR,Eva Air,Star Alliance
+LO,Lot Polish Airlines,Star Alliance
+LH,Lufthansa,Star Alliance
+NH,Ana,Star Alliance
+NZ,Air New Zealand,Star Alliance
+OZ,Asiana Airlines,Star Alliance
+SA,South African Airways,Star Alliance
+SK,Sas,Star Alliance
+ZH,Shenzhen Airlines,Star Alliance
+SQ,Singapore Airlines,Star Alliance
+LX,Swiss,Star Alliance
+TP,Tap Portugal,Star Alliance
+TG,Thai Airways,Star Alliance
+TK,Turkish Airlines,Star Alliance
+UA,United Airlines,Star Alliance
+A3,Aegean Airlines,Star Alliance
+AI,Air India,Star Alliance
+OS,Austrian Airlines,Star Alliance
+SN,Brussels Airlines,Star Alliance
+AM,Aeroméxico,Skyteam
+UX,Air Europa,Skyteam
+CZ,China Southern,Skyteam
+MU,China Eastern,Skyteam
+OK,Czech Airlines,Skyteam
+DL,Delta Air Lines,Skyteam
+KQ,Kenya Airways,Skyteam
+KL,Klm,Skyteam
+KE,Korean Air,Skyteam
+ME,Mea,Skyteam
+RO,Tarom,Skyteam
+SV,Saudia,Skyteam
+AF,Air France,Skyteam
+IT,Ita Airways,Skyteam
+CI,China Airlines,Skyteam
+SU,Aeroflot,Skyteam
+AA,American Airlines,Oneworld
+AY,Finnair,Oneworld
+BA,British Airways,Oneworld
+IB,Iberia,Oneworld
+JL,Japan Airlines,Oneworld
+QF,Qantas,Oneworld
+QR,Qatar Airways,Oneworld
+MH,Malaysia Airlines,Oneworld
+CX,Cathay Pacific,Oneworld
+UL,Srilankan Airlines,Oneworld
+AS,Alaska Airlines,Oneworld
+EK,Emirates,No Alliance
+EY,Etihad,No Alliance
+B6,Jetblue,No Alliance
+WN,Southwest,No Alliance
+FR,Ryanair,No Alliance
+U2,Easyjet,No Alliance
+VS,Virgin Atlantic,No Alliance
+W6,Wizz Air,No Alliance
+G9,Air Arabia,No Alliance
+XY,Flynas,No Alliance
+FZ,Flydubai,No Alliance
+PC,Pegasus,No Alliance
+LY,El Al,No Alliance
+BT,Airbaltic,No Alliance
+QS,Smartwings,No Alliance
+HV,Transavia,No Alliance
+D8,Norwegian,No Alliance
+DY,Norwegian Intl,No Alliance
+X3,Tuifly,No Alliance
+EI,Aer Lingus,No Alliance
+LS,Jet2.Com,No Alliance
+VY,Vueling,No Alliance
+TO,Transavia France,No Alliance
+FB,Bulgaria Air,No Alliance
+WX,Cityjet,No Alliance
+0B,Blue Air,No Alliance
+W9,Wizz Air Uk,No Alliance
+WS,Westjet,No Alliance
+TS,Air Transat,No Alliance
+PD,Porter Airlines,No Alliance
+F9,Frontier,No Alliance
+NK,Spirit,No Alliance
+G4,Allegiant Air,No Alliance
+AD,Azul,No Alliance
+LA,Latam,No Alliance
+JJ,Latam Brasil,No Alliance
+PZ,Latam Paraguay,No Alliance
+4M,Latam Argentina,No Alliance
+AR,Aerolíneas Argentinas,No Alliance
+6E,Indigo,No Alliance
+SG,Spicejet,No Alliance
+G8,Go First,No Alliance
+AK,Airasia,No Alliance
+FD,Thai Airasia,No Alliance
+D7,Airasia X,No Alliance
+BI,Royal Brunei,No Alliance
+HX,Hong Kong Airlines,No Alliance
+UO,Hk Express,No Alliance
+TR,Scoot,No Alliance
+MM,Peach Aviation,No Alliance
+JW,Vanilla Air,No Alliance
+TZ,Scoot (Old),No Alliance
+JT,Lion Air,No Alliance
+ID,Batik Air,No Alliance
+GA,Garuda Indonesia,No Alliance
+8L,Lucky Air,No Alliance
+HO,Juneyao Air,No Alliance
+SC,Shandong Airlines,No Alliance
+PN,West Air,No Alliance
+JD,Capital Airlines,No Alliance
+TV,Tibet Airlines,No Alliance
+G5,China Express,No Alliance
+KY,Kunming Airlines,No Alliance
+DR,Ruili Airlines,No Alliance
+CN,Grand China Air,No Alliance
+MF,Xiamenair,No Alliance
+MN,Kulula,No Alliance
+JE,Mango,No Alliance
+FN,Fastjet,No Alliance
+P0,Proflight Zambia,No Alliance
+BP,Air Botswana,No Alliance
+SW,Air Namibia,No Alliance
+KX,Cayman Airways,No Alliance
+DT,Taag Angola,No Alliance
+QM,Air Malawi,No Alliance
+ET,Ethiopian Airlines,No Alliance
+KU,Kuwait Airways,No Alliance
+WY,Oman Air,No Alliance
+GF,Gulf Air,No Alliance
+QB,Qeshm Air,No Alliance
+IR,Iran Air,No Alliance
+W5,Mahan Air,No Alliance
+IZ,Arkia,No Alliance
+5C,Cemair,No Alliance
+NE,Nesma Airlines,No Alliance
+RJ,Royal Jordanian,No Alliance
+CP,Compass Airlines,No Alliance
+OO,Skywest,No Alliance
+YV,Mesa Airlines,No Alliance
+ZW,Air Wisconsin,No Alliance
+QX,Horizon Air,No Alliance
+MQ,Envoy Air,No Alliance
+AX,Trans States,No Alliance
+RP,Regionsair,No Alliance
+KS,Penair,No Alliance
+PV,Saint Barth Commuter,No Alliance
+JY,Intercaribbean,No Alliance
+WP,Island Air,No Alliance
+8P,Pacific Coastal,No Alliance
+3M,Silver Airways,No Alliance
+FY,Firefly,No Alliance
+OD,Malindo Air,No Alliance
+Z2,Philippines Airasia,No Alliance
+5J,Cebu Pacific,No Alliance
+DG,Cebgo,No Alliance
+PR,Philippine Airlines,No Alliance
+VN,Vietnam Airlines,No Alliance
+BL,Jetstar Pacific,No Alliance
+JQ,Jetstar,No Alliance
+TT,Tigerair Australia,No Alliance
+VA,Virgin Australia,No Alliance
+NF,Air Vanuatu,No Alliance
+ON,Air Nauru,No Alliance
+OL,Samoa Airways,No Alliance
+PX,Air Niugini,No Alliance
+CG,Png Air,No Alliance
+FJ,Fiji Airways,No Alliance
+IE,Solomon Airlines,No Alliance
+AQ,9 Air,No Alliance
+BK,Okay Airways,No Alliance
+JR,Joy Air,No Alliance
+UQ,Urumqi Air,No Alliance
+DZ,Donghai Airlines,No Alliance
+RY,Jiangxi Air,No Alliance
+KN,China United Airlines,No Alliance
+GS,Tianjin Airlines,No Alliance
+CA,Air China,No Alliance
+HU,Hainan Airlines,No Alliance
+Y4,Volaris,No Alliance
+VB,Vivaaerobus,No Alliance
+Q6,Volaris Costa Rica,No Alliance
+CM,Copa Airlines,No Alliance
+VE,Easyfly,No Alliance
+W3,Arik Air,No Alliance
+P5,Aeromexico Connect,No Alliance
+2L,Helvetic Airways,No Alliance
+DS,Easyjet Switzerland,No Alliance
